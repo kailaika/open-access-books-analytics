@@ -1,57 +1,67 @@
 # Open Access Books Analytics
 
-An end-to-end data analytics and data engineering project
-focused on open-access book metadata, data quality,
-and publication trends.
+## Project Structure
 
-## Project Overview
+- `data/` - Raw, intermediate, and processed datasets
+- `notebooks/` - Jupyter notebooks for data exploration
+- `src/` - Python scripts for data processing
+- `sql/` - Database schemas and SQL queries
+- `dashboard/` - Power BI reports
+- `docs/` - Project documentation
+- `images/` - Charts and dashboard previews
+- `tests/` - Data validation and pipeline tests
 
-This project explores how bibliographic metadata can be
-collected, standardized, validated, and transformed into
-meaningful analytical insights.
+## Tech Stack
 
-The project builds on an academic background in library
-and information science, combining metadata management
-with modern data analytics and engineering practices.
+### Data Processing
 
-## Objectives
+- Python 3.13
+- Pandas
+- NumPy
+- Requests
 
-- Automate metadata extraction from open-access sources.
-- Identify missing, inconsistent, and duplicate records.
-- Standardize bibliographic metadata.
-- Design a relational database using PostgreSQL.
-- Analyze publication trends using Python and SQL.
-- Develop an interactive Power BI dashboard.
+### Data Analysis
 
-## Technology Stack
+- Jupyter Notebook
+- Matplotlib
+- Seaborn
 
-| Category | Tools |
-|----------|-------|
-| Programming | Python, SQL |
-| Data Processing | Pandas, NumPy |
-| Visualization | Matplotlib, Seaborn, Power BI |
-| Database | PostgreSQL |
-| Data Extraction | Requests |
-| Development | VS Code, Jupyter Notebook |
-| Version Control | Git, GitHub |
+### Database & Visualization (Planned)
 
-## Project Roadmap
+- PostgreSQL
+- SQLAlchemy
+- Power BI
 
-- [x] Development environment setup
-- [x] Project structure initialization
-- [ ] Data collection
-- [ ] Data profiling
-- [ ] Data cleaning and validation
-- [ ] Database design
-- [ ] ETL pipeline development
-- [ ] SQL analysis
-- [ ] Exploratory data analysis
-- [ ] Dashboard development
-- [ ] Final documentation
+## Planned Features
 
-## Project Status
+- Metadata extraction
+- Data cleaning and normalization
+- Duplicate detection
+- Metadata quality assessment
+- Publication trend analysis
+- Interactive dashboard
 
-In progress.
+## Development Setup
+
+### Clone repository
+
+```bash
+git clone https://github.com/kailaika/open-access-books-analytics.git
+cd open-access-books-analytics
+```
+
+### Create virtual environment
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+### Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
 
 ## Author
 
