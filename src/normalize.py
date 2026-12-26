@@ -152,6 +152,27 @@ def normalize_subjects(books):
     return pairs.drop_duplicates(), review
 
 
+def review_contributors(contributors):
+    identified = contributors.dropna(subset=["orcid"])
+
+    counts = identified.groupby("orcid")["name"].nunique()
+    multiple_names = counts[counts > 1].index
+
+    review = contributors.loc[
+        contributors["orcid"].isin(multiple_names)
+        | contributors["needs_review"]
+    ].copy()
+
+    review["review_reason"] = "unparsed_credit"
+
+    review.loc[
+        review["orcid"].isin(multiple_names),
+        "review_reason"
+    ] = "multiple_names_per_orcid"
+
+    return review.sort_values(["orcid", "name"])
+
+
 def save_table(df, name):
     path = OUTPUT / f"{name}.csv"
     df.to_csv(path, index=False, encoding="utf-8")
@@ -188,6 +209,10 @@ def main():
     save_table(languages, "languages")
     save_table(book_languages, "book_languages")
     save_table(contributors, "book_contributors")
+
+    contributor_review = review_contributors(contributors)
+    save_table(contributor_review, "contributor_review")
+
     save_table(subject_pairs, "subject_pairs")
     save_table(subject_review, "subject_review")
 
