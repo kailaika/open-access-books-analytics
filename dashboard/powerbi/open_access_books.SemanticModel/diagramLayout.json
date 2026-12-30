@@ -1,0 +1,152 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 248,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 951.53244814645132,
+            "y": 253.05438674439733
+          },
+          "nodeIndex": "BookLanguages",
+          "nodeLineageTag": "53a8834d-2ee5-4165-9e51-b7d88ddaf280",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.90493129085417,
+            "y": 254.759999439048
+          },
+          "nodeIndex": "Books",
+          "nodeLineageTag": "e7568742-f115-42b5-8d15-445db5aa8348",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 339.92260894411311,
+            "y": 482.70245467480254
+          },
+          "nodeIndex": "BookSubjects",
+          "nodeLineageTag": "c3777ddb-ef70-43e0-9a4b-62c15f7b97c1",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 754.45767156379077,
+            "y": -50
+          },
+          "nodeIndex": "Contributors",
+          "nodeLineageTag": "1cda4f78-15a7-4993-9608-da1f62184109",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1469.778968807547,
+            "y": 264.58749249089612
+          },
+          "nodeIndex": "DuplicateCandidates",
+          "nodeLineageTag": "257a71a1-6359-43e4-8283-ebd050c1138d",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 380.34537903760167,
+            "y": -25.706824934125507
+          },
+          "nodeIndex": "ISBN",
+          "nodeLineageTag": "4de6aea0-8b29-4d60-b54e-64ee952849d8",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1235.7789688075468,
+            "y": 279.15846805943056
+          },
+          "nodeIndex": "Languages",
+          "nodeLineageTag": "27aaf506-b1b3-4dc2-8c1a-655dbdc36479",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1753.778968807547,
+            "y": 300.58749249089612
+          },
+          "nodeIndex": "MetadataQuality",
+          "nodeLineageTag": "7e7bffec-3b9e-4253-9211-dedbe40200f2",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 629.97227895140736,
+            "y": 609.70754491772152
+          },
+          "nodeIndex": "Publishers",
+          "nodeLineageTag": "95cf5fe7-7490-40e1-b295-a767dfbb4f93",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 623.17498498179225
+          },
+          "nodeIndex": "Subjects",
+          "nodeLineageTag": "39e5b0a5-8606-4661-9a20-34fa11523914",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

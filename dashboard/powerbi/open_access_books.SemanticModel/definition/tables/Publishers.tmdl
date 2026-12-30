@@ -1,0 +1,32 @@
+table Publishers
+	lineageTag: 95cf5fe7-7490-40e1-b295-a767dfbb4f93
+
+	column publisher_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ae1883a-0502-433b-a995-8b34ee9dfb75
+		summarizeBy: none
+		sourceColumn: publisher_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher_name
+		dataType: string
+		lineageTag: 8ae0cdbb-b237-4de7-ac8d-fd57c7a628cf
+		summarizeBy: none
+		sourceColumn: publisher_name
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Publishers = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("publishers")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

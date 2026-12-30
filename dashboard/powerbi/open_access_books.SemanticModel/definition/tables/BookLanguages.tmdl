@@ -1,0 +1,35 @@
+table BookLanguages
+	lineageTag: 53a8834d-2ee5-4165-9e51-b7d88ddaf280
+
+	column book_id
+		dataType: string
+		lineageTag: a4301685-7334-4196-a556-2f6a185abec4
+		summarizeBy: none
+		sourceColumn: book_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_code
+		dataType: string
+		lineageTag: 7746a361-472e-4479-880d-5a5fb3f2acb5
+		summarizeBy: none
+		sourceColumn: language_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column language_name = SWITCH([language_code], "aar", "Afar", "afr", "Afrikaans", "alb", "Albanian", "amh", "Amharic", "ang", "Old English (ca. 450-1100)", "ara", "Arabic", "arm", "Armenian", "arn", "Mapudungun", "aus", "Australian languages", "aze", "Azerbaijani", "baq", "Basque", "bel", "Belarusian", "bos", "Bosnian", "bul", "Bulgarian", "cat", "Catalan", "che", "Chechen", "chi", "Chinese", "cop", "Coptic", "cpe", "English-based creoles and pidgins", "csb", "Kashubian", "cze", "Czech", "dan", "Danish", "dut", "Dutch", "eng", "English", "enm", "Middle English (1100-1500)", "est", "Estonian", "fin", "Finnish", "fre", "French", "frm", "Middle French (ca. 1400-1600)", "fro", "Old French (842-ca. 1400)", "ger", "German", "glg", "Galician", "grc", "Ancient Greek (to 1453)", "gre", "Modern Greek (1453-)", "grn", "Guarani", "hau", "Hausa", "heb", "Hebrew", "hin", "Hindi", "hrv", "Croatian", "hun", "Hungarian", "ice", "Icelandic", "ind", "Indonesian", "ita", "Italian", "jav", "Javanese", "jpn", "Japanese", "kin", "Kinyarwanda", "kur", "Kurdish", "lad", "Ladino", "lat", "Latin", "lit", "Lithuanian", "ltz", "Luxembourgish", "mac", "Macedonian", "map", "Austronesian languages", "mis", "Uncoded languages", "mon", "Mongolian", "mul", "Multiple languages", "nah", "Nahuatl languages", "nno", "Norwegian Nynorsk", "nob", "Norwegian Bokmål", "nor", "Norwegian", "nub", "Nubian languages", "oci", "Occitan (post 1500)", "per", "Persian", "pol", "Polish", "por", "Portuguese", "roh", "Romansh", "rum", "Romanian", "rus", "Russian", "san", "Sanskrit", "sla", "Slavic languages", "slo", "Slovak", "slv", "Slovenian", "sma", "Southern Sami", "spa", "Spanish", "srp", "Serbian", "swa", "Swahili (macrolanguage)", "swe", "Swedish", "syr", "Syriac", "tam", "Tamil", "tib", "Tibetan", "tlh", "Klingon", "tur", "Turkish", "ukr", "Ukrainian", "und", "Undetermined", "wel", "Welsh", "yid", "Yiddish", "zxx", "No linguistic content", [language_code])
+		lineageTag: 52888ee6-86df-4ac0-8183-19718ba97942
+		summarizeBy: none
+
+	partition BookLanguages = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("book_languages")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

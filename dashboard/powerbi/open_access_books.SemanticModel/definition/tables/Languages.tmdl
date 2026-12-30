@@ -1,0 +1,23 @@
+table Languages
+	lineageTag: 27aaf506-b1b3-4dc2-8c1a-655dbdc36479
+
+	column language_code
+		dataType: string
+		lineageTag: 76d5674b-3e6f-4781-b913-8c20a77edf7a
+		summarizeBy: none
+		sourceColumn: language_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Languages = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("languages")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

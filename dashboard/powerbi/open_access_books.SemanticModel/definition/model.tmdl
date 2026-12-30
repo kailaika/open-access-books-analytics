@@ -1,0 +1,28 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ID
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["GetDOAB","Books","Publishers","Languages","BookLanguages","Subjects","BookSubjects","Contributors","ISBN","MetadataQuality","DuplicateCandidates"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DevMode"]
+
+ref table Books
+ref table Publishers
+ref table Languages
+ref table BookLanguages
+ref table Subjects
+ref table BookSubjects
+ref table Contributors
+ref table ISBN
+ref table MetadataQuality
+ref table DuplicateCandidates
+
+ref cultureInfo en-US
+

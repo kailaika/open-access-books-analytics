@@ -1,0 +1,28 @@
+relationship AutoDetected_7a578cfd-a6a3-43d2-8fd8-7ec1f2a8c326
+	fromColumn: BookLanguages.book_id
+	toColumn: Books.book_id
+
+relationship AutoDetected_6d5f5080-8c9b-49d8-b81c-bb75565fc76c
+	fromColumn: BookSubjects.book_id
+	toColumn: Books.book_id
+
+relationship AutoDetected_31433d1a-6bd8-4c82-80d2-85da6ff4fd2c
+	fromColumn: Contributors.book_id
+	toColumn: Books.book_id
+
+relationship AutoDetected_63def641-b96d-43fc-a0b5-f4de3e211ddb
+	fromColumn: ISBN.book_id
+	toColumn: Books.book_id
+
+relationship AutoDetected_bde832ca-9c52-48f6-af18-fbac8a045005
+	fromColumn: Books.publisher_id
+	toColumn: Publishers.publisher_id
+
+relationship AutoDetected_04715a3a-06a0-484f-b383-da93bf502e15
+	fromColumn: BookLanguages.language_code
+	toColumn: Languages.language_code
+
+relationship AutoDetected_8713d0f9-bf5e-4cd2-9503-c455dee3adeb
+	fromColumn: BookSubjects.subject_code
+	toColumn: Subjects.subject_code
+

@@ -1,0 +1,219 @@
+table Books
+	lineageTag: e7568742-f115-42b5-8d15-445db5aa8348
+
+	measure 'Total Books' = COUNTROWS(Books)
+		formatString: #,0
+		lineageTag: a79cb58f-6af5-4894-aa50-92c18a05fcaa
+
+	measure 'Total Publishers' = DISTINCTCOUNTNOBLANK(Books[publisher_id])
+		formatString: #,0
+		lineageTag: eaff9b8a-a68f-4b01-81af-24da1b45e558
+
+	measure 'Total Languages' = DISTINCTCOUNT(BookLanguages[language_code])
+		formatString: #,0
+		lineageTag: 318830ff-d781-420f-9fc3-18fff77fdbf5
+
+	measure 'Unique DOI' = DISTINCTCOUNTNOBLANK(Books[doi])
+		formatString: #,0
+		lineageTag: cbc2cc34-0e94-4caf-ae97-6eae2ad4fe02
+
+	measure 'DOI Coverage' = DIVIDE(COUNTA(Books[doi]), COUNTROWS(Books), 0)
+		formatString: 0.00%
+		lineageTag: d145b298-a012-4f56-9f2a-77cf3016fba5
+
+	measure 'Books by Language' = DISTINCTCOUNT(BookLanguages[book_id])
+		formatString: #,0
+		lineageTag: f045bd55-54e2-48ad-bb8e-1aae0d5ae4b4
+
+	measure 'Books by Subject' = DISTINCTCOUNT(BookSubjects[book_id])
+		formatString: #,0
+		lineageTag: 904002b7-e8c6-4870-9fdf-dfee253a1276
+
+	measure 'Multilingual Books' =
+			COUNTROWS(
+			    FILTER(
+			        VALUES(BookLanguages[book_id]),
+			        CALCULATE(
+			            DISTINCTCOUNT(BookLanguages[language_code])
+			        ) > 1
+			    )
+			)
+		formatString: #,0
+		lineageTag: d48c0154-61d0-48d6-a6e4-40f26ba6a1ba
+
+	measure 'Top Publishers' = VAR SelectedItems = ALLSELECTED('Publishers'[publisher_name]) VAR TopItems = TOPN(8, SelectedItems, CALCULATE([Total Books]), DESC, 'Publishers'[publisher_name], ASC) RETURN IF(CONTAINS(TopItems, 'Publishers'[publisher_name], SELECTEDVALUE('Publishers'[publisher_name])), [Total Books], BLANK())
+		formatString: #,0
+		lineageTag: 93e888b4-3a75-439a-b0c4-65556bd62199
+
+	measure 'Top Subjects' = VAR SelectedItems = ALLSELECTED('Subjects'[subject]) VAR TopItems = TOPN(8, SelectedItems, CALCULATE([Books by Subject]), DESC, 'Subjects'[subject], ASC) RETURN IF(CONTAINS(TopItems, 'Subjects'[subject], SELECTEDVALUE('Subjects'[subject])), [Books by Subject], BLANK())
+		formatString: #,0
+		lineageTag: 2b9e9323-8782-4527-95fc-34f6da5e4616
+
+	measure 'Top Languages' = VAR SelectedItems = ALLSELECTED('BookLanguages'[language_name]) VAR TopItems = TOPN(8, SelectedItems, CALCULATE([Books by Language]), DESC, 'BookLanguages'[language_name], ASC) RETURN IF(CONTAINS(TopItems, 'BookLanguages'[language_name], SELECTEDVALUE('BookLanguages'[language_name])), [Books by Language], BLANK())
+		formatString: #,0
+		lineageTag: bdf046c6-b220-455f-ae61-ebbc6ed41dcf
+
+	column book_id
+		dataType: string
+		lineageTag: bf022064-9f60-43ab-91de-d84e04ebd608
+		summarizeBy: none
+		sourceColumn: book_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: 5f43e9e8-a331-4e22-8c5c-5ae5445ba364
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column alternative_title
+		dataType: string
+		lineageTag: 53fb517d-0ded-40cf-8860-640c9d3d0c79
+		summarizeBy: none
+		sourceColumn: alternative_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column publication_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 88b3b7f0-9cf4-4971-ba64-5e4f1c86aefc
+		summarizeBy: sum
+		sourceColumn: publication_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column publication_year_raw
+		dataType: string
+		lineageTag: c3851b0f-2c71-497d-b2b6-474b479b799c
+		summarizeBy: none
+		sourceColumn: publication_year_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1fc8db17-3075-4707-aac0-5cf9ad8df0d9
+		summarizeBy: none
+		sourceColumn: year_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column publication_type
+		dataType: string
+		lineageTag: 1c7de82a-7bbd-4bcf-aede-509c0962af5a
+		summarizeBy: none
+		sourceColumn: publication_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column publisher_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 691abecc-8cc7-4c07-9a12-8670ccddf824
+		summarizeBy: none
+		sourceColumn: publisher_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column publication_place
+		dataType: string
+		lineageTag: ec8b0f01-6234-4c15-946b-97ea2376692c
+		summarizeBy: none
+		sourceColumn: publication_place
+
+		annotation SummarizationSetBy = Automatic
+
+	column doi
+		dataType: string
+		lineageTag: 33d8e480-4451-4dfd-a2ad-1639e0f02ac0
+		summarizeBy: none
+		sourceColumn: doi
+
+		annotation SummarizationSetBy = Automatic
+
+	column doi_raw
+		dataType: string
+		lineageTag: eb84fc0a-e36e-4601-8353-89bcdd7567bb
+		summarizeBy: none
+		sourceColumn: doi_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column doi_status
+		dataType: string
+		lineageTag: 31bdcde0-a728-45d9-a451-9e9fcf99be6c
+		summarizeBy: none
+		sourceColumn: doi_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column doi_repeated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 71fa1f31-0656-463c-8d16-0a7409c9fb25
+		summarizeBy: none
+		sourceColumn: doi_repeated
+
+		annotation SummarizationSetBy = Automatic
+
+	column license
+		dataType: string
+		lineageTag: 1e7e7634-d0da-40fc-a9c0-74a88657317f
+		summarizeBy: none
+		sourceColumn: license
+
+		annotation SummarizationSetBy = Automatic
+
+	column license_code
+		dataType: string
+		lineageTag: 25757dcb-0041-4c70-8785-ddabb5bf6038
+		summarizeBy: none
+		sourceColumn: license_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column license_version
+		dataType: string
+		lineageTag: 46fc4fb1-121f-4724-91c5-52460c52e22b
+		summarizeBy: none
+		sourceColumn: license_version
+
+		annotation SummarizationSetBy = Automatic
+
+	column license_status
+		dataType: string
+		lineageTag: 88039284-5cbf-45d4-8c94-c7f5b9b79455
+		summarizeBy: none
+		sourceColumn: license_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column pages
+		dataType: string
+		lineageTag: 8a5954f2-79d0-4188-b7e8-e437b288d054
+		summarizeBy: none
+		sourceColumn: pages
+
+		annotation SummarizationSetBy = Automatic
+
+	column license_label = IF(ISBLANK([license_code]) || [license_code] = "", "Unclassified", [license_code])
+		lineageTag: f8b22271-01b2-4106-857e-bed8f88a94a2
+		summarizeBy: none
+
+	partition Books = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("books")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

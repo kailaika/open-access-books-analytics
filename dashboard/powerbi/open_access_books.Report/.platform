@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "open_access_books"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "de4c804d-f279-4a5a-8557-f7ee47bdba81"
+  }
+}

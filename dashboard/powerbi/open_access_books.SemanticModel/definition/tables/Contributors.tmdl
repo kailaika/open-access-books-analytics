@@ -1,0 +1,73 @@
+table Contributors
+	lineageTag: 1cda4f78-15a7-4993-9608-da1f62184109
+
+	column book_id
+		dataType: string
+		lineageTag: 26634b52-1e54-433a-8c21-71f9edb87c40
+		summarizeBy: none
+		sourceColumn: book_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column role
+		dataType: string
+		lineageTag: 9dabbd7f-ec44-49ff-a19c-673e38d01c75
+		summarizeBy: none
+		sourceColumn: role
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: dc3194bf-f839-4b4c-84b5-f95026c8caac
+		summarizeBy: sum
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column name
+		dataType: string
+		lineageTag: 32af0f80-fdfb-43b3-8eb7-0a364b310a86
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = Automatic
+
+	column orcid
+		dataType: string
+		lineageTag: 4c76b86c-ebab-4df5-b2bd-d80e81ad6815
+		summarizeBy: none
+		sourceColumn: orcid
+
+		annotation SummarizationSetBy = Automatic
+
+	column credit_raw
+		dataType: string
+		lineageTag: 0271d05b-170b-4dd9-bce6-556718a3f2e9
+		summarizeBy: none
+		sourceColumn: credit_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column needs_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 08c9dddb-1d05-4729-a2d5-ef77e8001872
+		summarizeBy: none
+		sourceColumn: needs_review
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Contributors = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("book_contributors")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

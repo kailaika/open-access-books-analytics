@@ -1,0 +1,31 @@
+table BookSubjects
+	lineageTag: c3777ddb-ef70-43e0-9a4b-62c15f7b97c1
+
+	column book_id
+		dataType: string
+		lineageTag: 79ad9bb7-1a9a-4fd3-8bf9-03e0c10e472a
+		summarizeBy: none
+		sourceColumn: book_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column subject_code
+		dataType: string
+		lineageTag: 57c0957f-03a1-43ea-ae10-3e3e6d64a1e5
+		summarizeBy: none
+		sourceColumn: subject_code
+
+		annotation SummarizationSetBy = Automatic
+
+	partition BookSubjects = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("book_subjects")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

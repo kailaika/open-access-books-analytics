@@ -1,0 +1,31 @@
+table Subjects
+	lineageTag: 39e5b0a5-8606-4661-9a20-34fa11523914
+
+	column subject_code
+		dataType: string
+		lineageTag: fde9d16e-b419-49a3-bf03-f0f573b77e29
+		summarizeBy: none
+		sourceColumn: subject_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column subject
+		dataType: string
+		lineageTag: 99ab9922-7ffb-4586-a426-1d77cf38c435
+		summarizeBy: none
+		sourceColumn: subject
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Subjects = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("subjects")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

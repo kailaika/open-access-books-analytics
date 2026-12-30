@@ -1,0 +1,35 @@
+createOrReplace
+
+    ref table Books
+
+        measure 'Total Books' = COUNTROWS(Books)
+            formatString: #,0
+
+        measure 'Total Publishers' = DISTINCTCOUNTNOBLANK(Books[publisher_id])
+            formatString: #,0
+
+        measure 'Total Languages' = DISTINCTCOUNT(BookLanguages[language_code])
+            formatString: #,0
+
+        measure 'Unique DOI' = DISTINCTCOUNTNOBLANK(Books[doi])
+            formatString: #,0
+
+        measure 'DOI Coverage' = DIVIDE(COUNTA(Books[doi]), COUNTROWS(Books), 0)
+            formatString: 0.00%
+
+        measure 'Books by Language' = DISTINCTCOUNT(BookLanguages[book_id])
+            formatString: #,0
+
+        measure 'Books by Subject' = DISTINCTCOUNT(BookSubjects[book_id])
+            formatString: #,0
+
+        measure 'Multilingual Books' =
+                COUNTROWS(
+                    FILTER(
+                        VALUES(BookLanguages[book_id]),
+                        CALCULATE(
+                            DISTINCTCOUNT(BookLanguages[language_code])
+                        ) > 1
+                    )
+                )
+            formatString: #,0

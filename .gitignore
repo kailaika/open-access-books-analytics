@@ -37,3 +37,19 @@ data/processed/*
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Power BI local files
+**/.pbi/
+*.abf
+*.pbix
+*.pbit
+*.pbip.user
+
+# Dashboard development
+dashboard/DOAB_*/
+dashboard/build_doab.py
+dashboard/doab_academic.py
+dashboard/academic.py
+dashboard/open_access_books.Report/
+dashboard/open_access_books.SemanticModel/
+dashboard/open_access_books.pbip

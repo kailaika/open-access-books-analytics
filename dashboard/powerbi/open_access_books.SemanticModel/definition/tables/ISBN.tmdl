@@ -1,0 +1,68 @@
+table ISBN
+	lineageTag: 4de6aea0-8b29-4d60-b54e-64ee952849d8
+
+	column book_id
+		dataType: string
+		lineageTag: 72c06740-d426-449a-adcc-ebb8f5a9d714
+		summarizeBy: none
+		sourceColumn: book_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column position
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f410129-afeb-4a2a-93ae-9f50734a25a8
+		summarizeBy: sum
+		sourceColumn: position
+
+		annotation SummarizationSetBy = Automatic
+
+	column isbn_raw
+		dataType: string
+		lineageTag: 7c0a559c-b565-41f7-9f82-8add3132a7a1
+		summarizeBy: none
+		sourceColumn: isbn_raw
+
+		annotation SummarizationSetBy = Automatic
+
+	column isbn
+		dataType: string
+		lineageTag: 477498c0-9811-4c7b-a2e2-943bafc8adcf
+		summarizeBy: none
+		sourceColumn: isbn
+
+		annotation SummarizationSetBy = Automatic
+
+	column format
+		dataType: string
+		lineageTag: 79a52dde-56d1-4a29-afa3-f7c615019644
+		summarizeBy: none
+		sourceColumn: format
+
+		annotation SummarizationSetBy = Automatic
+
+	column isbn_status
+		dataType: string
+		lineageTag: e7b2b86e-53ae-4208-bb15-39cbd56fdf2f
+		summarizeBy: none
+		sourceColumn: isbn_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_name = SWITCH([isbn_status], "valid_isbn13", "Valid ISBN-13", "valid_isbn10", "Valid ISBN-10", "invalid_format", "Invalid format", "invalid_checksum", "Invalid checksum", "invalid_prefix", "Invalid prefix", [isbn_status])
+		lineageTag: 891fe918-c0c3-48eb-adcc-2f4e988e4c21
+		summarizeBy: none
+
+	partition ISBN = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("book_isbns")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

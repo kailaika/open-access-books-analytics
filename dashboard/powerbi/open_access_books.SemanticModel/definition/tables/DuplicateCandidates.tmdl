@@ -1,0 +1,85 @@
+table DuplicateCandidates
+	lineageTag: 257a71a1-6359-43e4-8283-ebd050c1138d
+
+	column doi
+		dataType: string
+		lineageTag: 7dfc544c-c27b-4c9c-9267-8aedf959f918
+		summarizeBy: none
+		sourceColumn: doi
+
+		annotation SummarizationSetBy = Automatic
+
+	column book_id_a
+		dataType: string
+		lineageTag: 971a944f-4543-430c-9549-5194d8183e14
+		summarizeBy: none
+		sourceColumn: book_id_a
+
+		annotation SummarizationSetBy = Automatic
+
+	column book_id_b
+		dataType: string
+		lineageTag: 10531e7b-ac55-4f13-b1fa-2b1f396ba8d5
+		summarizeBy: none
+		sourceColumn: book_id_b
+
+		annotation SummarizationSetBy = Automatic
+
+	column title_a
+		dataType: string
+		lineageTag: aea07e68-0229-4af4-a029-ae03f76ee33d
+		summarizeBy: none
+		sourceColumn: title_a
+
+		annotation SummarizationSetBy = Automatic
+
+	column title_b
+		dataType: string
+		lineageTag: a1209e98-7e5d-4e65-b4d2-699d47767d0a
+		summarizeBy: none
+		sourceColumn: title_b
+
+		annotation SummarizationSetBy = Automatic
+
+	column shared_isbn
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 15ffc249-4bd6-49d4-b15d-f6c8c5a6c1ea
+		summarizeBy: none
+		sourceColumn: shared_isbn
+
+		annotation SummarizationSetBy = Automatic
+
+	column same_title
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: ac44b1e5-0780-4053-a0ba-8614c081f27f
+		summarizeBy: none
+		sourceColumn: same_title
+
+		annotation SummarizationSetBy = Automatic
+
+	column category
+		dataType: string
+		lineageTag: f928e583-1710-4874-acd7-42079cb01497
+		summarizeBy: none
+		sourceColumn: category
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_name = SWITCH([category], "strong_candidate", "Strong candidate", "possible_edition", "Possible edition", "identifier_conflict", "Identifier conflict", "metadata_variation", "Metadata variation", "insufficient_evidence", "Insufficient evidence", "possible_duplicate", "Possible duplicate", "identifier_review", "Identifier review", [category])
+		lineageTag: 9ad54f8e-5e21-4d64-8c4b-b1e6fe44eb20
+		summarizeBy: none
+
+	partition DuplicateCandidates = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("duplicate_candidates")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

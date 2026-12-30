@@ -1,0 +1,80 @@
+expression GetDOAB =
+		(tableName as text) as table =>
+		let
+		    Source = PostgreSQL.Database(
+		        "localhost:5432",
+		        "doab_analytics",
+		        [CreateNavigationProperties = false]
+		    ),
+		
+		    TableData = Source{
+		        [Schema = "doab", Item = tableName]
+		    }[Data],
+		
+		    RemoveColumns =
+		        if tableName = "books" then
+		            Table.RemoveColumns(
+		                TableData,
+		                {
+		                    "abstract",
+		                    "keywords",
+		                    "source_url",
+		                    "download_url"
+		                },
+		                MissingField.Ignore
+		            )
+		        else
+		            TableData,
+		
+		    ColumnTypes = {
+		        {"book_id", type text},
+		        {"book_id_a", type text},
+		        {"book_id_b", type text},
+		        {"publisher_id", Int64.Type},
+		        {"publication_year", Int64.Type},
+		        {"publication_year_raw", type text},
+		        {"title", type text},
+		        {"alternative_title", type text},
+		        {"publisher_name", type text},
+		        {"language_code", type text},
+		        {"subject_code", type text},
+		        {"subject", type text},
+		        {"isbn", type text},
+		        {"isbn_raw", type text},
+		        {"orcid", type text},
+		        {"doi", type text},
+		        {"doi_raw", type text},
+		        {"license_version", type text},
+		        {"license_code", type text},
+		        {"pages", type text},
+		        {"position", Int64.Type},
+		        {"year_review", type logical},
+		        {"doi_repeated", type logical},
+		        {"needs_review", type logical},
+		        {"shared_isbn", type logical},
+		        {"same_title", type logical},
+		        {"total", Int64.Type},
+		        {"missing", Int64.Type},
+		        {"available", Int64.Type},
+		        {"completeness_pct", type number}
+		    },
+		
+		    ExistingColumns = Table.ColumnNames(RemoveColumns),
+		
+		    ApplicableTypes = List.Select(
+		        ColumnTypes,
+		        each List.Contains(ExistingColumns, _{0})
+		    ),
+		
+		    Result = Table.TransformColumnTypes(
+		        RemoveColumns,
+		        ApplicableTypes
+		    )
+		in
+		    Result
+	lineageTag: adab3742-5682-429e-9a5b-654f9ca77a91
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

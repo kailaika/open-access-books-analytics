@@ -1,0 +1,64 @@
+table MetadataQuality
+	lineageTag: 7e7bffec-3b9e-4253-9211-dedbe40200f2
+
+	column field
+		dataType: string
+		lineageTag: eb039eb1-597e-4b27-be57-6862584f3683
+		summarizeBy: none
+		sourceColumn: field
+
+		annotation SummarizationSetBy = Automatic
+
+	column total
+		dataType: int64
+		formatString: 0
+		lineageTag: ee6faee2-e99c-438c-a123-0bad9e99323b
+		summarizeBy: sum
+		sourceColumn: total
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing
+		dataType: int64
+		formatString: 0
+		lineageTag: 632c91ff-5a4b-4cd7-8fd5-52d807711084
+		summarizeBy: sum
+		sourceColumn: missing
+
+		annotation SummarizationSetBy = Automatic
+
+	column available
+		dataType: int64
+		formatString: 0
+		lineageTag: 966e26aa-d604-41cb-b178-487e821d3e85
+		summarizeBy: sum
+		sourceColumn: available
+
+		annotation SummarizationSetBy = Automatic
+
+	column completeness_pct
+		dataType: double
+		lineageTag: 51806959-aed5-4806-b518-942367a7597c
+		summarizeBy: sum
+		sourceColumn: completeness_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column field_name = SWITCH([field], "title", "Title", "publication_year", "Publication year", "language", "Language", "publisher", "Publisher", "isbn", "ISBN", "license", "License", "doi", "DOI", "abstract", "Abstract", "subject", "Subject", "pages", "Pages", [field])
+		lineageTag: 6ea2ffc3-fafb-4803-a729-17540ceb9568
+		summarizeBy: none
+
+	partition MetadataQuality = m
+		mode: import
+		source =
+				let
+				    Source = GetDOAB("metadata_quality")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,16 @@
+{
+  "name": "DOAB",
+  "dataColors": [
+    "#8C1833",
+    "#765343",
+    "#AD5965",
+    "#A68A74",
+    "#493A33",
+    "#C49D93",
+    "#705B55",
+    "#D2B9A7"
+  ],
+  "background": "#FAF5EA",
+  "foreground": "#291F1C",
+  "tableAccent": "#8C1833"
+}
