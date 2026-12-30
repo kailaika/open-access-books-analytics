@@ -121,6 +121,14 @@ The PostgreSQL database stores books, publishers, contributors, identifiers, lan
 
 ## Installation
 
+### Requirements
+
+- Python 3.13
+- PostgreSQL 17
+- Power BI Desktop
+
+### Environment setup
+
 Clone the repository.
 
 ```bash
@@ -128,7 +136,7 @@ git clone https://github.com/kailaika/open-access-books-analytics.git
 cd open-access-books-analytics
 ```
 
-Create a virtual environment on Windows.
+Create a virtual environment and install dependencies.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -136,13 +144,82 @@ py -3.13 -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-Download the metadata.
+### Database configuration
 
-```powershell
-python src/extract.py
+Create an empty PostgreSQL database.
+
+```sql
+CREATE DATABASE doab_analytics;
 ```
 
-Run the unit tests.
+Copy the environment configuration template.
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Update the connection settings in `.env` if needed.
+
+```dotenv
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=doab_analytics
+DB_USER=postgres
+```
+
+The database loader prompts for a password when `DB_PASSWORD` is not set.
+
+### Data pipeline
+
+Run the following commands from the project root in order.
+
+```powershell
+python -m src.extract
+python -m src.transform
+python -m src.clean
+python -m src.normalize
+python -m src.isbn
+python -m src.finalize
+python -m src.load
+```
+
+| Script | Purpose |
+|---|---|
+| `extract.py` | Download DOAB metadata |
+| `transform.py` | Select book records and standardize bibliographic fields |
+| `clean.py` | Validate identifiers and normalize license values |
+| `normalize.py` | Separate languages, contributors, and subject classifications |
+| `isbn.py` | Parse ISBN entries and publication formats |
+| `finalize.py` | Prepare relational tables and run integrity checks |
+| `load.py` | Create the database schema and import processed records |
+
+The loader executes `sql/schema.sql` automatically. It stops if the `doab` schema already contains tables to prevent accidental replacement of existing data.
+
+The source dataset is updated over time. Repeating the extraction may produce different record counts from those reported here.
+
+### SQL analysis
+
+Run the analytical queries against the populated database.
+
+```powershell
+& "C:\Program Files\PostgreSQL\17\bin\psql.exe" -h localhost -U postgres -d doab_analytics -f sql/analysis.sql
+```
+
+### Power BI
+
+Open `dashboard/powerbi/open_access_books.pbip` in Power BI Desktop.
+
+Connect to the local PostgreSQL database and refresh the semantic model.
+
+The report contains three pages.
+
+- Collection overview
+- Publishing patterns
+- Metadata quality
+
+### Testing
+
+Run the unit tests from the project root.
 
 ```powershell
 python -m unittest discover -s tests -v
